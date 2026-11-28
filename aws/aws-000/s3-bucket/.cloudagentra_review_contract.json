@@ -1,0 +1,1 @@
+{"operation": "create", "target_addresses": ["aws_s3_bucket.cloudagentra_test_281114", "aws_s3_bucket_versioning.cloudagentra_test_281114_versioning", "aws_s3_bucket_public_access_block.cloudagentra_test_281114_pab", "aws_s3_bucket_ownership_controls.cloudagentra_test_281114_ownership", "aws_s3_bucket_server_side_encryption_configuration.cloudagentra_test_281114_sse"]}
