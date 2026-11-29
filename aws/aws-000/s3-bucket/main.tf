@@ -106,15 +106,15 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "cloudagentra_test
 }
 
 # ---------------------------------------------------------------------------
-# New bucket: test (ap-south-1)
+# New bucket: test25678987 (ap-south-1)
 # ---------------------------------------------------------------------------
 
 resource "aws_s3_bucket" "test_bucket" {
-  bucket        = "test"
+  bucket        = "test25678987"
   force_destroy = true
 
   tags = {
-    Name  = "test"
+    Name  = "test25678987"
     Stack = "s3-bucket"
   }
 }
@@ -157,16 +157,16 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "test_bucket_sse" 
 }
 
 output "test_bucket_id" {
-  description = "The name (ID) of the S3 bucket 'test'."
+  description = "The name (ID) of the S3 bucket 'test25678987'."
   value       = aws_s3_bucket.test_bucket.id
 }
 
 output "test_bucket_arn" {
-  description = "The ARN of the S3 bucket 'test'."
+  description = "The ARN of the S3 bucket 'test25678987'."
   value       = aws_s3_bucket.test_bucket.arn
 }
 
 output "test_bucket_region" {
-  description = "The AWS region the 'test' bucket was created in."
+  description = "The AWS region the 'test25678987' bucket was created in."
   value       = aws_s3_bucket.test_bucket.region
 }
