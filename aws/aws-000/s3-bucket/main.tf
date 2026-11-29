@@ -104,3 +104,69 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "cloudagentra_test
     }
   }
 }
+
+# ---------------------------------------------------------------------------
+# New bucket: test (ap-south-1)
+# ---------------------------------------------------------------------------
+
+resource "aws_s3_bucket" "test_bucket" {
+  bucket        = "test"
+  force_destroy = true
+
+  tags = {
+    Name  = "test"
+    Stack = "s3-bucket"
+  }
+}
+
+resource "aws_s3_bucket_versioning" "test_bucket_versioning" {
+  bucket = aws_s3_bucket.test_bucket.id
+
+  versioning_configuration {
+    status = "Disabled"
+  }
+}
+
+resource "aws_s3_bucket_public_access_block" "test_bucket_pab" {
+  bucket = aws_s3_bucket.test_bucket.id
+
+  block_public_acls       = true
+  ignore_public_acls      = true
+  block_public_policy     = true
+  restrict_public_buckets = true
+}
+
+resource "aws_s3_bucket_ownership_controls" "test_bucket_ownership" {
+  bucket = aws_s3_bucket.test_bucket.id
+
+  rule {
+    object_ownership = "BucketOwnerEnforced"
+  }
+
+  depends_on = [aws_s3_bucket_public_access_block.test_bucket_pab]
+}
+
+resource "aws_s3_bucket_server_side_encryption_configuration" "test_bucket_sse" {
+  bucket = aws_s3_bucket.test_bucket.id
+
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm = "AES256"
+    }
+  }
+}
+
+output "test_bucket_id" {
+  description = "The name (ID) of the S3 bucket 'test'."
+  value       = aws_s3_bucket.test_bucket.id
+}
+
+output "test_bucket_arn" {
+  description = "The ARN of the S3 bucket 'test'."
+  value       = aws_s3_bucket.test_bucket.arn
+}
+
+output "test_bucket_region" {
+  description = "The AWS region the 'test' bucket was created in."
+  value       = aws_s3_bucket.test_bucket.region
+}
