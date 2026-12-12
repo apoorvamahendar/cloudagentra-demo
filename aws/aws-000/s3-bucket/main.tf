@@ -1,3 +1,51 @@
+resource "aws_s3_bucket" "storage_bucket_76543" {
+  bucket        = "cloudagentra-storage-bucket-76543"
+  force_destroy = true
+}
+
+resource "aws_s3_bucket_versioning" "storage_bucket_76543_versioning" {
+  bucket = aws_s3_bucket.storage_bucket_76543.id
+
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
+
+resource "aws_s3_bucket_public_access_block" "storage_bucket_76543_pab" {
+  bucket = aws_s3_bucket.storage_bucket_76543.id
+
+  block_public_acls       = true
+  ignore_public_acls      = true
+  block_public_policy     = true
+  restrict_public_buckets = true
+}
+
+resource "aws_s3_bucket_server_side_encryption_configuration" "storage_bucket_76543_sse" {
+  bucket = aws_s3_bucket.storage_bucket_76543.id
+
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm = "AES256"
+    }
+  }
+}
+
+resource "aws_s3_bucket_ownership_controls" "storage_bucket_76543_ownership" {
+  bucket = aws_s3_bucket.storage_bucket_76543.id
+
+  rule {
+    object_ownership = "BucketOwnerEnforced"
+  }
+}
+
+output "storage_bucket_76543_id" {
+  value = aws_s3_bucket.storage_bucket_76543.id
+}
+
+output "storage_bucket_76543_arn" {
+  value = aws_s3_bucket.storage_bucket_76543.arn
+}
+
 resource "aws_s3_bucket" "cloudagentra_storage_bucket_886" {
   bucket        = "cloudagentra-storage-bucket-886"
   force_destroy = true
@@ -45,21 +93,6 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "cloudagentra_stor
   }
 }
 
-output "cloudagentra_storage_bucket_886_id" {
-  description = "The name (ID) of the S3 bucket."
-  value       = aws_s3_bucket.cloudagentra_storage_bucket_886.id
-}
-
-output "cloudagentra_storage_bucket_886_arn" {
-  description = "The ARN of the S3 bucket."
-  value       = aws_s3_bucket.cloudagentra_storage_bucket_886.arn
-}
-
-output "cloudagentra_storage_bucket_886_region" {
-  description = "The AWS region the bucket was created in."
-  value       = aws_s3_bucket.cloudagentra_storage_bucket_886.region
-}
-
 resource "aws_s3_bucket" "cloudagentra_test_281114" {
   bucket        = "cloudagentra-test-281114"
   force_destroy = false
@@ -104,10 +137,6 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "cloudagentra_test
     }
   }
 }
-
-# ---------------------------------------------------------------------------
-# New bucket: test25678987 (ap-south-1)
-# ---------------------------------------------------------------------------
 
 resource "aws_s3_bucket" "test_bucket" {
   bucket        = "test25678987"
@@ -156,25 +185,6 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "test_bucket_sse" 
   }
 }
 
-output "test_bucket_id" {
-  description = "The name (ID) of the S3 bucket 'test25678987'."
-  value       = aws_s3_bucket.test_bucket.id
-}
-
-output "test_bucket_arn" {
-  description = "The ARN of the S3 bucket 'test25678987'."
-  value       = aws_s3_bucket.test_bucket.arn
-}
-
-output "test_bucket_region" {
-  description = "The AWS region the 'test25678987' bucket was created in."
-  value       = aws_s3_bucket.test_bucket.region
-}
-
-# ---------------------------------------------------------------------------
-# New bucket: cloudagentra-storage-bucket-12837827 (ap-south-1)
-# ---------------------------------------------------------------------------
-
 resource "aws_s3_bucket" "cloudagentra_storage_bucket_12837827" {
   bucket        = "cloudagentra-storage-bucket-12837827"
   force_destroy = true
@@ -222,25 +232,6 @@ resource "aws_s3_bucket_ownership_controls" "cloudagentra_storage_bucket_1283782
   depends_on = [aws_s3_bucket_public_access_block.cloudagentra_storage_bucket_12837827_pab]
 }
 
-output "cloudagentra_storage_bucket_12837827_id" {
-  description = "The name (ID) of the S3 bucket 'cloudagentra-storage-bucket-12837827'."
-  value       = aws_s3_bucket.cloudagentra_storage_bucket_12837827.id
-}
-
-output "cloudagentra_storage_bucket_12837827_arn" {
-  description = "The ARN of the S3 bucket 'cloudagentra-storage-bucket-12837827'."
-  value       = aws_s3_bucket.cloudagentra_storage_bucket_12837827.arn
-}
-
-output "cloudagentra_storage_bucket_12837827_region" {
-  description = "The AWS region the 'cloudagentra-storage-bucket-12837827' bucket was created in."
-  value       = aws_s3_bucket.cloudagentra_storage_bucket_12837827.region
-}
-
-# ---------------------------------------------------------------------------
-# New bucket: cloudagentra-storage-bucket-1283782 (ap-south-1)
-# ---------------------------------------------------------------------------
-
 resource "aws_s3_bucket" "storage_bucket" {
   bucket        = "cloudagentra-storage-bucket-1283782"
   force_destroy = true
@@ -286,19 +277,4 @@ resource "aws_s3_bucket_ownership_controls" "storage_bucket_ownership" {
   }
 
   depends_on = [aws_s3_bucket_public_access_block.storage_bucket_pab]
-}
-
-output "storage_bucket_id" {
-  description = "The name (ID) of the S3 bucket 'cloudagentra-storage-bucket-1283782'."
-  value       = aws_s3_bucket.storage_bucket.id
-}
-
-output "storage_bucket_arn" {
-  description = "The ARN of the S3 bucket 'cloudagentra-storage-bucket-1283782'."
-  value       = aws_s3_bucket.storage_bucket.arn
-}
-
-output "storage_bucket_region" {
-  description = "The AWS region the 'cloudagentra-storage-bucket-1283782' bucket was created in."
-  value       = aws_s3_bucket.storage_bucket.region
 }
