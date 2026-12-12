@@ -1,1 +1,1 @@
-{"operation": "create", "target_addresses": ["aws_s3_bucket.storage_bucket", "aws_s3_bucket_versioning.storage_bucket_versioning", "aws_s3_bucket_public_access_block.storage_bucket_public_access_block"]}
+{"operation": "create", "target_addresses": ["aws_s3_bucket.storage_bucket_01326663w7", "aws_s3_bucket_versioning.storage_bucket_01326663w7_versioning", "aws_s3_bucket_public_access_block.storage_bucket_01326663w7_public_access_block"]}
