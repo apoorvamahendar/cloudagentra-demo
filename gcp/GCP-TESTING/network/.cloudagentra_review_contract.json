@@ -1,0 +1,1 @@
+{"operation": "create", "target_addresses": ["google_compute_network.demo_app_vpc", "google_compute_subnetwork.demo_app_public_subnet", "google_compute_firewall.demo_app_web_sg", "google_compute_address.demo_app_eip", "google_compute_zones.available"]}
