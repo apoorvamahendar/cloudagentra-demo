@@ -1,3 +1,56 @@
+resource "aws_s3_bucket" "cloudagentra_storage_bucket_12837827" {
+  bucket        = "cloudagentra-storage-bucket-12837827"
+  force_destroy = true
+
+  tags = {
+    Name  = "cloudagentra-storage-bucket-12837827"
+    Stack = "s3-bucket"
+  }
+}
+
+resource "aws_s3_bucket_versioning" "cloudagentra_storage_bucket_12837827_versioning" {
+  bucket = aws_s3_bucket.cloudagentra_storage_bucket_12837827.id
+
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
+
+resource "aws_s3_bucket_public_access_block" "cloudagentra_storage_bucket_12837827_pab" {
+  bucket = aws_s3_bucket.cloudagentra_storage_bucket_12837827.id
+
+  block_public_acls       = true
+  ignore_public_acls      = true
+  block_public_policy     = true
+  restrict_public_buckets = true
+}
+
+resource "aws_s3_bucket_server_side_encryption_configuration" "cloudagentra_storage_bucket_12837827_sse" {
+  bucket = aws_s3_bucket.cloudagentra_storage_bucket_12837827.id
+
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm = "AES256"
+    }
+  }
+}
+
+resource "aws_s3_bucket_ownership_controls" "cloudagentra_storage_bucket_12837827_ownership" {
+  bucket = aws_s3_bucket.cloudagentra_storage_bucket_12837827.id
+
+  rule {
+    object_ownership = "BucketOwnerEnforced"
+  }
+}
+
+output "cloudagentra_storage_bucket_12837827_id" {
+  value = aws_s3_bucket.cloudagentra_storage_bucket_12837827.id
+}
+
+output "cloudagentra_storage_bucket_12837827_arn" {
+  value = aws_s3_bucket.cloudagentra_storage_bucket_12837827.arn
+}
+
 resource "aws_s3_bucket" "cloudagentra_storage_bucket_886" {
   bucket        = "cloudagentra-storage-bucket-886"
   force_destroy = true
@@ -45,21 +98,6 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "cloudagentra_stor
   }
 }
 
-output "cloudagentra_storage_bucket_886_id" {
-  description = "The name (ID) of the S3 bucket."
-  value       = aws_s3_bucket.cloudagentra_storage_bucket_886.id
-}
-
-output "cloudagentra_storage_bucket_886_arn" {
-  description = "The ARN of the S3 bucket."
-  value       = aws_s3_bucket.cloudagentra_storage_bucket_886.arn
-}
-
-output "cloudagentra_storage_bucket_886_region" {
-  description = "The AWS region the bucket was created in."
-  value       = aws_s3_bucket.cloudagentra_storage_bucket_886.region
-}
-
 resource "aws_s3_bucket" "cloudagentra_test_281114" {
   bucket        = "cloudagentra-test-281114"
   force_destroy = false
@@ -104,10 +142,6 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "cloudagentra_test
     }
   }
 }
-
-# ---------------------------------------------------------------------------
-# New bucket: test25678987 (ap-south-1)
-# ---------------------------------------------------------------------------
 
 resource "aws_s3_bucket" "test_bucket" {
   bucket        = "test25678987"
@@ -154,19 +188,4 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "test_bucket_sse" 
       sse_algorithm = "AES256"
     }
   }
-}
-
-output "test_bucket_id" {
-  description = "The name (ID) of the S3 bucket 'test25678987'."
-  value       = aws_s3_bucket.test_bucket.id
-}
-
-output "test_bucket_arn" {
-  description = "The ARN of the S3 bucket 'test25678987'."
-  value       = aws_s3_bucket.test_bucket.arn
-}
-
-output "test_bucket_region" {
-  description = "The AWS region the 'test25678987' bucket was created in."
-  value       = aws_s3_bucket.test_bucket.region
 }
