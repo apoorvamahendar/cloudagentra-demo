@@ -1,0 +1,1 @@
+{"operation": "create", "target_addresses": ["aws_s3_bucket.storage_bucket_76543", "aws_s3_bucket_versioning.storage_bucket_76543_versioning", "aws_s3_bucket_public_access_block.storage_bucket_76543_pab", "aws_s3_bucket_server_side_encryption_configuration.storage_bucket_76543_sse", "aws_s3_bucket_ownership_controls.storage_bucket_76543_ownership"]}
